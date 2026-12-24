@@ -1,0 +1,59 @@
+# J.A.R.V.I.S. — Iron PWA
+
+Version de départ : interface Iron Man, PWA installable, conversation IA via serveur, tâches et notes locales, synthèse vocale du navigateur.
+
+## Important : sécurité
+
+- La clé Gemini doit rester dans `.env` côté serveur.
+- Ne place jamais la clé dans `public/app.js`, HTML ou un dépôt Git.
+- Les tâches, notes et conversations sont stockées dans le stockage local du navigateur de cet iPhone. Elles ne sont pas synchronisées entre appareils.
+- La voix fournie est la voix française disponible dans iOS/Safari. Une voix masculine grave n'est pas garantie sur tous les iPhone.
+- iOS limite l'écoute permanente en arrière-plan. Cette PWA ne peut pas se réveiller seule à l'appel « Jarvis » lorsque l'écran est verrouillé.
+
+## Préparation
+
+Il faut héberger ce projet sur un service Node.js avec HTTPS (par exemple Render ou Railway), ou le lancer sur un ordinateur pour le développement.
+
+1. Crée un dépôt privé GitHub et ajoute les fichiers du projet.
+2. Sur un hébergeur Node, connecte le dépôt et choisis la commande de démarrage `npm start`.
+3. Ajoute les variables d'environnement :
+   - `GEMINI_API_KEY` : ta clé API Gemini
+   - `GEMINI_MODEL` : `gemini-2.5-flash`
+4. Déploie. Ouvre l'URL HTTPS fournie sur Safari iPhone.
+5. Dans Safari : bouton Partager → Sur l'écran d'accueil → Ajouter.
+
+## Développement local
+
+Prérequis : Node.js 20 ou plus récent.
+
+```bash
+npm install
+cp .env.example .env
+# édite .env et renseigne GEMINI_API_KEY
+npm start
+```
+
+Ouvre `http://localhost:3000`.
+
+## Fonctionnalités incluses
+
+- Interface responsive bleu/cyan inspirée des interfaces Stark.
+- PWA avec manifeste et service worker.
+- Proxy serveur pour Gemini : la clé n'est jamais envoyée au navigateur.
+- Chat avec historique local récent et contexte tâches/notes.
+- Tâches : ajout, terminer, réactiver, supprimer.
+- Notes mémoire : ajouter et oublier.
+- Synthèse vocale et choix parmi les voix françaises installées.
+- Reconnaissance vocale si le navigateur la prend en charge.
+- Export JSON des données locales.
+
+## À construire ensuite pour une version avancée
+
+1. Authentification et base de données distante (Supabase) pour synchroniser les données.
+2. Actions IA structurées : création de tâche, modification de projet, création de rappel, toujours avec validation côté application.
+3. Connecteur Apple Raccourcis pour les actions iPhone.
+4. Fournisseur TTS premium (voix masculine choisie) derrière le serveur.
+5. Connecteurs calendrier, e-mail et maison connectée.
+6. Protection anti-abus : authentification, quotas, rate limiting et validation stricte avant mise en production.
+
+Ce dépôt est un prototype fonctionnel de départ, pas encore une application autonome ayant accès à toutes les fonctions iOS.
