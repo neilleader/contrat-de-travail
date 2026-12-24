@@ -1,0 +1,178 @@
+
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#050b14">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="JARVIS">
+  <meta name="description" content="Assistant personnel JARVIS">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="stylesheet" href="/style.css">
+  <title>J.A.R.V.I.S.</title>
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">J</span>
+      <div>
+        <strong>J.A.R.V.I.S.</strong>
+        <small>PERSONAL INTELLIGENCE SYSTEM</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="online-dot"></span>
+      <span id="systemStatus">INITIALISATION</span>
+      <button class="icon-btn" id="settingsOpen" aria-label="Réglages">⚙</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="eyebrow">
+        <span></span> STARK INDUSTRIES · INTERFACE PERSONNELLE
+      </div>
+      <div class="reactor-wrap" id="reactorWrap">
+        <div class="orbit orbit-a"></div>
+        <div class="orbit orbit-b"></div>
+        <div class="orbit orbit-c"></div>
+        <div class="reactor">
+          <div class="reactor-inner">
+            <div class="reactor-core"></div>
+          </div>
+        </div>
+        <div class="reactor-label" id="reactorLabel">SYSTÈMES EN VEILLE</div>
+      </div>
+      <h1>À votre service<span>, Monsieur.</span></h1>
+      <p class="hero-sub" id="greeting">Tous les systèmes sont prêts.</p>
+      <button id="voiceButton" class="voice-button">
+        <span class="mic-icon">◉</span>
+        <span id="voiceButtonText">ACTIVER LE MICRO</span>
+      </button>
+      <p class="voice-hint">Appuyez pour parler · ou utilisez la console ci-dessous</p>
+    </section>
+
+    <section class="quick-grid">
+      <button class="quick-card" data-prompt="Fais-moi un briefing de ma journée avec mes tâches en cours.">
+        <span>◷</span><b>BRIEFING</b><small>Vue d'ensemble</small>
+      </button>
+      <button class="quick-card" data-prompt="Aide-moi à définir mes trois priorités du jour.">
+        <span>⌖</span><b>PRIORITÉS</b><small>Focus quotidien</small>
+      </button>
+      <button class="quick-card" data-prompt="Aide-moi à organiser ma semaine.">
+        <span>▦</span><b>PLANIFIER</b><small>Organisation</small>
+      </button>
+      <button class="quick-card" data-prompt="Fais le bilan de mes tâches et de mes objectifs.">
+        <span>⌁</span><b>BILAN</b><small>Progression</small>
+      </button>
+    </section>
+
+    <section class="workspace">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CENTRE DE COMMUNICATION</span>
+          <h2>Console JARVIS</h2>
+        </div>
+        <span class="secure-tag">● SESSION LOCALE</span>
+      </div>
+      <div id="conversation" class="conversation" aria-live="polite">
+        <article class="message assistant">
+          <span class="avatar">J</span>
+          <div>
+            <small>J.A.R.V.I.S. · SYSTÈME</small>
+            <p>Bonjour, Monsieur. Je suis opérationnel. Comment puis-je vous assister ?</p>
+          </div>
+        </article>
+      </div>
+      <form id="chatForm" class="composer">
+        <input id="messageInput" type="text" placeholder="Donnez-moi vos instructions, Monsieur…" autocomplete="off" maxlength="12000">
+        <button type="submit" aria-label="Envoyer">➤</button>
+      </form>
+      <div class="composer-foot">
+        <span>IA SÉCURISÉE PAR PROXY</span>
+        <label><input type="checkbox" id="speakReplies" checked> Réponses vocales</label>
+      </div>
+    </section>
+
+    <section class="modules">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">GESTION PERSONNELLE</span>
+          <h2>Modules actifs</h2>
+        </div>
+      </div>
+      <div class="module-tabs">
+        <button class="tab active" data-tab="tasks">TÂCHES <span id="taskCount">0</span></button>
+        <button class="tab" data-tab="notes">MÉMOIRE <span id="noteCount">0</span></button>
+        <button class="tab" data-tab="tools">OUTILS</button>
+      </div>
+      <div id="tasksPanel" class="panel">
+        <form id="taskForm" class="add-form">
+          <input id="taskInput" placeholder="Nouvelle tâche…" maxlength="180">
+          <button>AJOUTER</button>
+        </form>
+        <ul id="taskList" class="item-list"></ul>
+      </div>
+      <div id="notesPanel" class="panel" hidden>
+        <form id="noteForm" class="add-form">
+          <input id="noteInput" placeholder="Information à retenir…" maxlength="500">
+          <button>MÉMORISER</button>
+        </form>
+        <ul id="noteList" class="item-list"></ul>
+      </div>
+      <div id="toolsPanel" class="panel" hidden>
+        <div class="tool-grid">
+          <a class="tool-link" href="https://maps.apple.com/" target="_blank" rel="noopener">⌖ <span>Plans Apple</span></a>
+          <a class="tool-link" href="https://calendar.google.com/" target="_blank" rel="noopener">▦ <span>Calendrier web</span></a>
+          <button class="tool-link" id="exportData">⇩ <span>Exporter mes données</span></button>
+          <button class="tool-link" id="clearChat">⌫ <span>Effacer la conversation</span></button>
+        </div>
+        <p class="fineprint">Les intégrations iPhone avancées passeront par l'application Raccourcis et les autorisations iOS. Aucune action sensible n'est exécutée sans confirmation.</p>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <a class="selected" href="#top">◉<small>ACCUEIL</small></a>
+    <a href="#conversation">⌁<small>CONSOLE</small></a>
+    <a href="#tasksPanel" data-open-tab="tasks">▦<small>TÂCHES</small></a>
+    <button id="settingsNav">⚙<small>RÉGLAGES</small></button>
+  </nav>
+
+  <dialog id="settingsDialog">
+    <form method="dialog" class="dialog-head">
+      <div>
+        <span class="eyebrow">CONFIGURATION</span>
+        <h2>Paramètres système</h2>
+      </div>
+      <button class="icon-btn">✕</button>
+    </form>
+    <div class="setting-row">
+      <label for="voiceSelect">Voix française</label>
+      <select id="voiceSelect">
+        <option value="">Voix système par défaut</option>
+      </select>
+    </div>
+    <div class="setting-row">
+      <label for="voiceRate">Vitesse de parole</label>
+      <input id="voiceRate" type="range" min=".8" max="1.15" step=".05" value=".92">
+    </div>
+    <div class="setting-row">
+      <label for="voicePitch">Gravité de la voix</label>
+      <input id="voicePitch" type="range" min=".7" max="1.1" step=".05" value=".85">
+    </div>
+    <div class="setting-row">
+      <button id="testVoice" class="outline-btn" type="button">ÉCOUTER UN TEST VOCAL</button>
+    </div>
+    <p class="fineprint">La voix masculine dépend des voix françaises installées sur iOS. Pour une voix premium identique sur tous les appareils, une intégration TTS dédiée sera ajoutée dans une prochaine étape.</p>
+    <form method="dialog">
+      <button class="primary-btn">TERMINÉ</button>
+    </form>
+  </dialog>
+  <script src="/app.js" defer></script>
+</body>
+</html>
