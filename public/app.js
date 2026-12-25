@@ -68,8 +68,16 @@ $("voiceSelect").onchange=()=>localStorage.setItem("jarvis_voice",$("voiceSelect
 $("settingsOpen").onclick=$("settingsNav").onclick=()=>$("settingsDialog").showModal();
 $("testVoice").onclick=()=>speak("Tous les systÃ¨mes sont opÃ©rationnels, Monsieur. Je suis Ã  votre disposition.");
 
-$("voiceButton").onclick=()=>{
-  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+$("voiceButton").onclick = () => {
+  const input = $("messageInput");
+
+  addMessage(
+    "Monsieur, utilisez le microphone du clavier de votre iPhone pour dicter votre message."
+  );
+
+  input.focus();
+};
 
   if (isIOS) {
     addMessage(
