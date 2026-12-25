@@ -67,20 +67,50 @@ voices();if(window.speechSynthesis)speechSynthesis.onvoiceschanged=voices;
 $("voiceSelect").onchange=()=>localStorage.setItem("jarvis_voice",$("voiceSelect").value);
 $("settingsOpen").onclick=$("settingsNav").onclick=()=>$("settingsDialog").showModal();
 $("testVoice").onclick=()=>speak("Tous les systÃ¨mes sont opÃ©rationnels, Monsieur. Je suis Ã  votre disposition.");
+
 $("voiceButton").onclick=()=>{
-  const Recognition=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!Recognition){addMessage("La reconnaissance vocale directe n'est pas prise en charge par ce navigateur. Sur iPhone, utilisez le micro du clavier pour dicter votre demande.");return;}
-  const rec=new Recognition();rec.lang="fr-FR";rec.interimResults=false;rec.maxAlternatives=1;
-  rec.onstart=()=>{$("voiceButtonText").textContent="JE VOUS ÃCOUTEâ¦";status("ÃCOUTE ACTIVE","listen");};
-  rec.onresult=e=>ask(e.results[0][0].transcript);
-  rec.onerror=()=>addMessage("Micro indisponible. VÃ©rifiez les autorisations ou utilisez la dictÃ©e du clavier.");
-  rec.onend=()=>{$("voiceButtonText").textContent="ACTIVER LE MICRO";document.body.classList.remove("listening");if(!busy)status("SYSTÃMES OPÃRATIONNELS");};
-  try{rec.start();}catch{addMessage("Impossible de dÃ©marrer le micro. Essayez la dictÃ©e du clavier.");}
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  if (isIOS) {
+    addMessage(
+      "Monsieur, utilisez le micro du clavier Apple pour dicter votre message dans la zone de texte, puis appuyez sur Envoyer."
+    );
+    $("messageInput").focus();
+    return;
+  }
+
+  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+  if (!Recognition) {
+    addMessage("Reconnaissance vocale indisponible sur ce navigateur.");
+    return;
+  }
+
+  const rec = new Recognition();
+  rec.lang = "fr-FR";
+  rec.interimResults = false;
+  rec.maxAlternatives = 1;
+
+  rec.onstart = () => {
+    $("voiceButtonText").textContent = "JE VOUS ÉCOUTE…";
+    status("ÉCOUTE ACTIVE", "listen");
+  };
+
+  rec.onresult = e => ask(e.results[0][0].transcript);
+
+  rec.onerror = () => {
+    addMessage("Micro indisponible. Vérifiez les autorisations.");
+  };
+
+  rec.onend = () => {
+    $("voiceButtonText").textContent = "ACTIVER LE MICRO";
+    document.body.classList.remove("listening");
+    if (!busy) status("SYSTÈMES OPÉRATIONNELS");
+  };
+
+  try {
+    rec.start();
+  } catch {
+    addMessage("Impossible de démarrer le micro.");
+  }
 };
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("active",x===b));["tasks","notes","tools"].forEach(t=>$(t+"Panel").hidden=t!==b.dataset.tab);});
-document.querySelectorAll("[data-open-tab]").forEach(b=>b.onclick=()=>{document.querySelector('[data-tab="tasks"]').click();});
-$("exportData").onclick=()=>{const blob=new Blob([JSON.stringify({tasks,notes,history},null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="jarvis-backup.json";a.click();URL.revokeObjectURL(a.href);};
-$("clearChat").onclick=()=>{history=[];store.write("history",history);$("conversation").replaceChildren();addMessage("Historique effacÃ©. Je suis prÃªt, Monsieur.");};
-$("greeting").textContent=new Date().toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"});
-fetch("/api/health").then(r=>r.json()).then(d=>status(d.configured?"SYSTÃMES OPÃRATIONNELS":"CLÃ API Ã CONFIGURER")).catch(()=>status("HORS LIGNE"));
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/sw.js").catch(()=>{}));
